@@ -7,7 +7,7 @@
 
 ## 📖 About
 
-The Galaxy Watch app: the OTIUM watch face and sensor capture through the Samsung Health Sensor SDK, batched and posted straight to wger for the body agent. See the [system](../otium/readme.md).
+The Galaxy Watch app: the OTIUM watch face and sensor capture through the Samsung Health Sensor SDK. The watch turns raw PPG into heart rate and HRV itself, then posts batches of derived readings straight to Open Wearables for the body agent; raw samples never leave the watch. See the [system](../otium/readme.md).
 
 ## Diagrams
 
@@ -15,26 +15,31 @@ The Galaxy Watch app: the OTIUM watch face and sensor capture through the Samsun
 rectangle galaxy_watch #line.dashed {
     rectangle watch_face
     rectangle sensor_capture
+    rectangle derive
     queue batch
 }
-rectangle wger
+rectangle open_wearables
 
-sensor_capture -r- batch
-batch -r- wger: https
+sensor_capture -r- derive
+derive -r- batch
+batch -r- open_wearables: https
 ```
-> sensors: heart rate + IBI, accelerometer, PPG
+> sensors: PPG, accelerometer <br>
+> derived: heart rate, HRV
 
 ### Upload
 
 ```plantuml
 participant sensor_capture
+participant derive
 queue batch
-participant wger
+participant open_wearables
 
 loop while worn
-    sensor_capture -> batch: readings
+    sensor_capture -> derive: raw PPG
+    derive -> batch: heart rate, HRV
 end
-batch -> wger: POST batch
-wger --> batch: 201
+batch -> open_wearables: POST /api/v1/sdk/users/{id}/sync
+open_wearables --> batch: 202
 batch -> batch: clear
 ```
