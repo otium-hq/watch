@@ -17,7 +17,7 @@ class MainActivity : ComponentActivity() {
         Log.i(TAG, "started, logLevel=${BuildConfig.LOG_LEVEL}")
         setContent {
             WatchTheme {
-                // Seam: pass the Samsung Health Sensor SDK source here once the Galaxy Watch arrives.
+                // Seam: the Samsung Health Sensor SDK source goes here.
                 val viewModel = viewModel { AppViewModel(sensorSource = DemoSensorSource()) }
                 val state by viewModel.state.collectAsState()
                 AppScreen(state = state, onCapture = viewModel::capture)
