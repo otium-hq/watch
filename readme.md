@@ -22,43 +22,38 @@ adb install -r app/build/outputs/apk/local/debug/app-local-debug.apk
 
 ## Diagrams
 
-```plantuml
-rectangle galaxy_watch #line.dashed {
-    rectangle watch_face
-    rectangle sensor_capture
-    rectangle derive
-    queue batch
-}
-rectangle wger
+```mermaid
+flowchart LR
+    subgraph galaxy_watch
+        watch_face
+        sensor_capture
+        derive
+        batch
+    end
 
-sensor_capture -r- derive
-derive -r- batch
-batch -r- wger: https
+    sensor_capture --> derive
+    derive --> batch
+    batch -- https --> wger
 ```
 > sensors: PPG and accelerometer (Samsung SDK), gyroscope (Wear OS) <br>
 > derived: heart rate, HRV, reps and sets (the plan from wger says which lift)
 
 ### Upload
 
-```plantuml
-participant sensor_capture
-participant derive
-queue batch
-participant wger
+```mermaid
+sequenceDiagram
+    participant sensor_capture
+    participant derive
+    participant batch
+    participant wger
 
-loop while worn
-    sensor_capture -> derive: raw PPG, accelerometer, gyroscope
-    derive -> batch: heart rate, HRV, reps and sets
-end
-batch -> wger: POST /api/v2/ingest/ {items}
-note left of batch
-  trigger: session end,
-  hourly tick or charger
-end note
-wger --> batch: 200
-batch -> batch: clear
-note right of batch
-  on failure: keep batch,
-  retry on next trigger
-end note
+    loop while worn
+        sensor_capture ->> derive: raw PPG, accelerometer, gyroscope
+        derive ->> batch: heart rate, HRV, reps and sets
+    end
+    batch ->> wger: POST /api/v2/ingest/ {items}
+    Note left of batch: trigger: session end,<br>hourly tick or charger
+    wger -->> batch: 200
+    batch ->> batch: clear
+    Note right of batch: on failure: keep batch,<br>retry on next trigger
 ```
