@@ -6,7 +6,7 @@
 ![](https://img.shields.io/badge/API_37-gray?logo=android)
 
 ## 📖 About
-
+<!--confirm these arel the metrics the watch provides-->
 The Galaxy Watch app: the OTIUM watch face and sensor capture through the Samsung Health Sensor SDK. The watch turns raw sensor data into heart rate, HRV, and the reps and sets of a lift itself, then posts batches straight to wger for the body agent; raw samples never leave the watch. See the [system](../otium/readme.md).
 
 ## Demo
