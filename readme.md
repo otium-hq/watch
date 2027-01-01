@@ -51,7 +51,7 @@ sequenceDiagram
         sensor_capture ->> derive: raw PPG, accelerometer, gyroscope
         derive ->> batch: heart rate, HRV, reps and sets
     end
-    batch ->> wger: POST /api/v2/ingest/ {items}
+    batch ->> wger: POST /api/v2/measurement/ingest/ {items}
     Note left of batch: trigger: session end,<br>hourly tick or charger
     wger -->> batch: 200
     batch ->> batch: clear
